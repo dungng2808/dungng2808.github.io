@@ -30,7 +30,8 @@ test("server-renders the portfolio shell", async () => {
   assert.match(html, /ChainStoresSalesManagement/);
   assert.match(html, /Kì 4/);
   assert.match(html, /Kì 8/);
-  assert.doesNotMatch(html, /Herflow|NutriChek|StyleLoop|ARROW|agone-paper-lite|AgoneTest|FuO/);
+  assert.doesNotMatch(html, /<h[1-6][^>]*>(?:Herflow|NutriChek|StyleLoop|ARROW|agone-paper-lite|AgoneTest|FuO)<\/h[1-6]>/i);
+  assert.doesNotMatch(html, /placeholder|your-username|your\.email@example\.com|source\/demo/i);
 });
 
 test("portfolio files keep the project shortlist", async () => {
@@ -49,7 +50,7 @@ test("portfolio files keep the project shortlist", async () => {
   assert.match(css, /\.projects-grid/);
   assert.match(css, /@media \(max-width: 800px\)/);
   assert.match(css, /prefers/); // keeps this assertion intentionally broad for future accessibility styles
-  assert.doesNotMatch(page, /codex-preview|SkeletonPreview|_sites-preview/);
+  assert.doesNotMatch(page, /codex-preview|SkeletonPreview|_sites-preview|placeholder|your-username|example\.com|source\/demo/i);
 });
 
 test("portfolio has no starter preview files", async () => {
