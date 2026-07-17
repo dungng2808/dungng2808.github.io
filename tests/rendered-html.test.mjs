@@ -22,16 +22,25 @@ test("server-renders the portfolio shell", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /Portfolio \| Backend Developer/i);
-  assert.match(html, /PRN232 Lab 2\.2/);
+  assert.match(html, /Nguyễn Tuấn Dũng \| Software Engineering Portfolio/i);
+  assert.match(html, /Shoe E-commerce Platform/);
   assert.match(html, /DERMORA/);
-  assert.match(html, /ManagerClinic/);
-  assert.match(html, /LibraryApi_4Layers/);
+  assert.match(html, /Life Skills Management/);
   assert.match(html, /ChainStoresSalesManagement/);
+  assert.match(html, /ARROW/);
   assert.match(html, /Kì 4/);
-  assert.match(html, /Kì 8/);
-  assert.doesNotMatch(html, /<h[1-6][^>]*>(?:Herflow|NutriChek|StyleLoop|ARROW|agone-paper-lite|AgoneTest|FuO)<\/h[1-6]>/i);
+  assert.match(html, /Kì 9/);
+  assert.doesNotMatch(html, /<h[1-6][^>]*>(?:PRN232 Lab 2\.2|ManagerClinic|LibraryApi_4Layers|Herflow|NutriChek|StyleLoop|agone-paper-lite|AgoneTest|FuO)<\/h[1-6]>/i);
   assert.doesNotMatch(html, /placeholder|your-username|your\.email@example\.com|source\/demo/i);
+});
+
+test("static export is ready for GitHub Pages", async () => {
+  const html = await readFile(new URL("../dist/client/index.html", import.meta.url), "utf8");
+  assert.match(html, /DERMORA/);
+  assert.match(html, /ChainStoresSalesManagement/);
+  assert.match(html, /Shoe E-commerce Platform/);
+  assert.match(html, /ARROW/);
+  assert.match(html, /\/assets\//);
 });
 
 test("portfolio files keep the project shortlist", async () => {
@@ -46,9 +55,9 @@ test("portfolio files keep the project shortlist", async () => {
   assert.match(page, /role="dialog"/);
   assert.match(page, /Escape/);
   assert.match(layout, /lang="vi"/);
-  assert.match(layout, /Portfolio \| Backend Developer/);
+  assert.match(layout, /Nguyễn Tuấn Dũng \| Software Engineering Portfolio/);
   assert.match(css, /\.projects-grid/);
-  assert.match(css, /@media \(max-width: 800px\)/);
+  assert.match(css, /@media \(max-width:800px\)/);
   assert.match(css, /prefers/); // keeps this assertion intentionally broad for future accessibility styles
   assert.doesNotMatch(page, /codex-preview|SkeletonPreview|_sites-preview|placeholder|your-username|example\.com|source\/demo/i);
 });

@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Backend Developer",
-  description: "Portfolio học tập và các project backend, API, architecture của một developer tại Việt Nam.",
+  title: "Nguyễn Tuấn Dũng | Software Engineering Portfolio",
+  description: "Portfolio gồm Java Web, C# Application, ASP.NET Core product và nghiên cứu AI software testing của Nguyễn Tuấn Dũng.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",

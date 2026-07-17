@@ -46,6 +46,7 @@ PALE_CYAN = colors.HexColor("#DCEBEC")
 PALE_LIME = colors.HexColor("#E8EDD8")
 PALE_VIOLET = colors.HexColor("#E7E2EE")
 PALE_ORANGE = colors.HexColor("#F1E4D6")
+PALE_ROSE = colors.HexColor("#F2E0E5")
 
 
 def style(name, **kwargs):
@@ -137,7 +138,7 @@ def draw_page(c: canvas.Canvas, doc):
     c.rect(0, 0, PAGE_W, PAGE_H, fill=1, stroke=0)
     c.setFillColor(INK)
     c.setFont("Consolas", 7)
-    c.drawString(18 * mm, PAGE_H - 13 * mm, "PORTFOLIO / BACKEND DEVELOPER")
+    c.drawString(18 * mm, PAGE_H - 13 * mm, "PORTFOLIO / SOFTWARE ENGINEERING")
     c.setFillColor(MUTED)
     c.drawRightString(PAGE_W - 18 * mm, PAGE_H - 13 * mm, "NGUYEN TUAN DUNG / 2026")
     c.setStrokeColor(LINE)
@@ -146,7 +147,7 @@ def draw_page(c: canvas.Canvas, doc):
     c.line(18 * mm, 15 * mm, PAGE_W - 18 * mm, 15 * mm)
     c.setFont("Consolas", 7)
     c.setFillColor(MUTED)
-    c.drawString(18 * mm, 9 * mm, "BUILD SYSTEMS WITH INTENT")
+    c.drawString(18 * mm, 9 * mm, "BUILD SYSTEMS WITH CONTEXT")
     c.drawRightString(PAGE_W - 18 * mm, 9 * mm, f"0{doc.page} / 03")
     if doc.page == 1:
         c.setFillColor(CYAN)
@@ -172,11 +173,11 @@ def build_pdf():
     story = []
 
     # Page 1: profile
-    story += [Spacer(1, 22 * mm), P("NGUYỄN TUẤN DŨNG", "name"), Spacer(1, 7), P("Backend Developer / Software Engineering Student", "hero"), Spacer(1, 12), P("Xây hệ thống có lý do.", "section_small"), Spacer(1, 8), P("Portfolio chọn lọc các project tập trung vào backend, API, kiến trúc phần mềm và cách một hệ thống phục vụ nhiều client.", "body_muted"), Spacer(1, 14), rule(174), Spacer(1, 13)]
+    story += [Spacer(1, 22 * mm), P("NGUYỄN TUẤN DŨNG", "name"), Spacer(1, 7), P("Software Engineering Portfolio", "hero"), Spacer(1, 12), P("Build systems with context.", "section_small"), Spacer(1, 8), P("Portfolio chọn lọc các project Java Web, C# application, ASP.NET Core product và nghiên cứu AI cho software testing.", "body_muted"), Spacer(1, 14), rule(174), Spacer(1, 13)]
 
     metrics = Table([
-        [P("05", "section_small"), P(".NET + C#", "section_small"), P("API + CLIENTS", "section_small")],
-        [P("project được chọn", "label"), P("trọng tâm kỹ thuật", "label"), P("MVC / WPF / Web", "label")],
+        [P("05", "section_small"), P("JAVA + C#", "section_small"), P("AI + TESTING", "section_small")],
+        [P("project được chọn", "label"), P("web và application", "label"), P("research workflow", "label")],
     ], colWidths=[55 * mm, 55 * mm, 55 * mm], style=TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LINEAFTER", (0, 0), (1, -1), 0.4, LINE),
@@ -188,9 +189,9 @@ def build_pdf():
     story += [metrics, Spacer(1, 21), P("MÌNH THEO ĐUỔI", "label"), Spacer(1, 7)]
 
     principles = Table([
-        [P("01", "label"), P("API rõ ràng", "project_title"), P("Thiết kế contract và service để nghiệp vụ dễ hiểu, dễ mở rộng.", "small")],
-        [P("02", "label"), P("Kiến trúc có chủ đích", "project_title"), P("Tách trách nhiệm giữa domain, application, infrastructure và client.", "small")],
-        [P("03", "label"), P("Học từ project thật", "project_title"), P("Mỗi project là một mốc để hiểu sâu hơn về dữ liệu, quyền và vận hành.", "small")],
+        [P("01", "label"), P("Business workflow", "project_title"), P("Đọc bài toán từ catalog, order, inventory, course đến product operations.", "small")],
+        [P("02", "label"), P("Architecture", "project_title"), P("Tách UI, business logic, data access và service integration theo trách nhiệm.", "small")],
+        [P("03", "label"), P("Quality mindset", "project_title"), P("Đánh giá test bằng compile, execution, coverage, mutation và maintainability.", "small")],
     ], colWidths=[15 * mm, 48 * mm, 105 * mm], style=TableStyle([
         ("LINEBELOW", (0, 0), (-1, -2), 0.4, LINE),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -199,13 +200,13 @@ def build_pdf():
         ("TOPPADDING", (0, 0), (-1, -1), 9),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 9),
     ]))
-    story += [principles, Spacer(1, 18), P("NĂNG LỰC CỐT LÕI", "label"), Spacer(1, 7), chips(["ASP.NET CORE", "C#", "EF CORE", "SQL SERVER", "JWT", "CLEAN ARCHITECTURE"], bg=PALE_CYAN), Spacer(1, 20), P("github.com/dungng2808  ·  Việt Nam", "contact"), PageBreak()]
+    story += [principles, Spacer(1, 18), P("NĂNG LỰC CỐT LÕI", "label"), Spacer(1, 7), chips(["JAVA", "SERVLET/JSP", "C#", "WPF", "ASP.NET CORE", "AI TESTING"], bg=PALE_CYAN), Spacer(1, 20), P("github.com/dungng2808  ·  Việt Nam", "contact"), PageBreak()]
 
     # Page 2: featured projects
-    story += [Spacer(1, 13 * mm), P("01 / FEATURED PROJECTS", "label"), Spacer(1, 6), P("Ba project nói rõ nhất về hướng Backend.", "section"), Spacer(1, 7), P("Tập trung vào vai trò, quyết định kỹ thuật và năng lực có thể chuyển sang project tiếp theo.", "body_muted"), Spacer(1, 14)]
+    story += [Spacer(1, 13 * mm), P("01 / SELECTED PROJECTS", "label"), Spacer(1, 6), P("Product, operation và application.", "section"), Spacer(1, 7), P("Mỗi project được trình bày bằng bài toán, cấu trúc kỹ thuật và focus triển khai được xác nhận từ source code.", "body_muted"), Spacer(1, 14)]
     featured = Table([
-        [project_card("01", "PRN232 Lab 2.2", "Kì 8", "Nền tảng quản lý hoạt động ngoại khóa với Web API làm trung tâm và các client MVC, WPF cùng HTML.", "Backend, phân quyền và tích hợp client", [".NET 8", "JWT", "Identity", "WPF"], ["4 role và profile mapping.", "Activity lifecycle và registration.", "Audit log, soft delete, validation, chatbot admin."], PALE_CYAN), project_card("02", "DERMORA", "Kì 8", "Sản phẩm skincare cá nhân hóa kết hợp đánh giá da, routine, sản phẩm và quản trị.", "Backend module và product features", [".NET 8", "AI", "EF CORE", "DOCKER"], ["Đánh giá da và product matching.", "AI service routing và OpenCV.", "Subscription, affiliate, admin, notification."], PALE_LIME)],
-        [project_card("03", "ManagerClinic", "Kì 8", "Hệ thống quản lý phòng khám gồm API, web client và WPF client cho bệnh nhân, bác sĩ và lịch hẹn.", "Backend architecture và service-layer clients", [".NET 8", "OData", "JWT", "WPF"], ["Patient, doctor, appointment và medical service.", "Domain, Application, Infrastructure, API.", "OData, DTO, AutoMapper, validation."], PALE_VIOLET), P("", "body")],
+        [project_card("01", "DERMORA", "Kì 8", "Nền tảng skincare cá nhân hóa kết nối assessment, routine, product và admin operations.", "Backend services, AI integration và product features", [".NET 8", "AI", "EF CORE", "HANGFIRE"], ["Assessment, routine hub và product matching.", "AI resolver, OpenCV, Cloudinary, push notification.", "Payment webhook, affiliate và audit log."], PALE_LIME), project_card("02", "ChainStores<br/>Sales Management", "Kì 5", "Hệ thống Java web cho POS, tồn kho, chuyển kho, purchase, return và reporting.", "Java web layers và business-domain implementation", ["JAVA", "SERVLET/JSP", "JDBC", "SQL SERVER"], ["Role cho Super Admin, Shop Owner, Cashier, Customer.", "Variant, serial, restock và return workflow.", "Invoice PDF, payment, coupon, dashboard, audit log."], PALE_CYAN)],
+        [project_card("03", "Life Skills Management", "Kì 5", "Ứng dụng desktop quản lý khóa học kỹ năng sống, lịch học, assessment và chứng chỉ.", "WPF application, business logic và data access layers", ["C#", ".NET 8", "WPF", "EF CORE"], ["BLL, DAL, repository và GUI tách lớp.", "Course, enrollment, schedule, feedback và payment.", "Report, backup/restore, notification, admin tools."], PALE_VIOLET), P("", "body")],
     ], colWidths=[83 * mm, 83 * mm], rowHeights=[None, None], style=TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LEFTPADDING", (0, 0), (-1, -1), 0),
@@ -213,16 +214,16 @@ def build_pdf():
         ("TOPPADDING", (0, 0), (-1, -1), 0),
         ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
     ]))
-    story += [featured, Spacer(1, 11), Table([[P("CÁCH ĐỌC CÁC PROJECT", "label"), P("Mỗi project được nhìn qua ba lớp: bài toán nghiệp vụ, kiến trúc hệ thống và phần mình trực tiếp xây dựng.", "body_muted")]], colWidths=[43 * mm, 123 * mm], style=TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEABOVE", (0, 0), (-1, -1), 0.5, INK), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 12)])), PageBreak()]
+    story += [featured, Spacer(1, 11), Table([[P("CÁCH ĐỌC CÁC PROJECT", "label"), P("Mỗi project được nhìn qua ba lớp: bài toán nghiệp vụ, cấu trúc hệ thống và focus kỹ thuật được trình bày trong portfolio.", "body_muted")]], colWidths=[43 * mm, 123 * mm], style=TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LINEABOVE", (0, 0), (-1, -1), 0.5, INK), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 8), ("TOPPADDING", (0, 0), (-1, -1), 12)])), PageBreak()]
 
     # Page 3: supporting projects, skills, timeline
-    story += [Spacer(1, 13 * mm), P("02 / SUPPORTING PROJECTS", "label"), Spacer(1, 6), P("Nền tảng phía sau.", "section"), Spacer(1, 14)]
-    supporting = Table([[project_card("04", "LibraryApi_4Layers", "Kì 8", "API quản lý thư viện theo mô hình 4 lớp, tập trung vào nghiệp vụ mượn và trả sách.", "Thiết kế API và application services", ["API", "DTO", "REPOSITORY", "EF CORE"], ["Books, authors, readers và borrowing.", "Service, repository và Unit of Work.", "Result/DTO cho contract rõ ràng."], PALE_ORANGE), project_card("05", "ChainStoresSalesManagement", "Kì 7", "Hệ thống quản lý chuỗi cửa hàng với domain sản phẩm, kho, đơn hàng và hoàn trả.", "Domain modelling và application structure", [".NET 8", "MVC", "LAYERED", "SQL"], ["Product, variant, serial và inventory.", "Order, purchase, restock, return, payment.", "Business, data, repository, service layers."], colors.HexColor("#EBDDE0"))]], colWidths=[83 * mm, 83 * mm], style=TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 6)]))
+    story += [Spacer(1, 13 * mm), P("02 / MORE SELECTED WORK", "label"), Spacer(1, 6), P("Commerce foundation & research.", "section"), Spacer(1, 14)]
+    supporting = Table([[project_card("04", "Shoe E-commerce Platform", "Kì 4", "Java web storefront với catalog, product variants, cart, order flow và admin area.", "Java web development và e-commerce workflow", ["JAVA 17", "SERVLET/JSP", "JDBC", "VIETQR"], ["Product, size, color, image và cart.", "Login, account filter và order management.", "Admin product, variant, order, account operations."], PALE_ORANGE), project_card("05", "ARROW", "Kì 9", "Repository-aware workflow để sinh, validate, repair và đánh giá Java unit test bằng LLM.", "Pipeline design, adaptive repair và quality evaluation", ["PYTHON", "JAVA", "LITELLM", "PIT"], ["Repository context: build, JDK, module, test style.", "Error classification, checkpoint và rollback.", "Compile, pass, coverage, mutation, test smells."], PALE_ROSE)]], colWidths=[83 * mm, 83 * mm], style=TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 6)]))
     story += [supporting, Spacer(1, 18), P("03 / LEARNING JOURNEY", "label"), Spacer(1, 6), P("Từ nền tảng đến hệ thống.", "section_small"), Spacer(1, 10)]
 
     timeline = Table([
-        [P("KÌ 4", "label"), P("KÌ 5 - 6", "label"), P("KÌ 7", "label"), P("KÌ 8 -> NAY", "label")],
-        [P("Web, Java, IoT và những bài toán đầu tiên về dữ liệu, giao diện và hành vi hệ thống.", "small"), P("C# application, database và project nhóm kết nối code với nghiệp vụ.", "small"), P("Layered architecture, domain model, MVC và client-server.", "small"), P("Backend API, role-based access, multi-client system và AI features.", "small")],
+        [P("KÌ 4", "label"), P("KÌ 5", "label"), P("KÌ 8", "label"), P("KÌ 9", "label")],
+        [P("Java web commerce: catalog, cart, order và admin workflow.", "small"), P("Business applications: chain store operations và C# WPF management.", "small"), P("ASP.NET Core product: AI services, payment, notification và admin operations.", "small"), P("AI testing research: repository context, adaptive repair và quality metrics.", "small")],
     ], colWidths=[41.5 * mm] * 4, style=TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
         ("LINEABOVE", (0, 0), (-1, -1), 0.5, LINE),
