@@ -178,6 +178,21 @@ export default function Home() {
         <div className="intro-grid"><h2>Không chỉ làm tính năng.<br /><span>Hiểu luồng vận hành.</span></h2><div><p>Mỗi project được chọn vì nó thể hiện một bước tiến: bắt đầu từ commerce và ứng dụng desktop, mở rộng sang hệ thống đa vai trò, rồi đến product AI và nghiên cứu testing.</p><p className="muted">Thông tin công nghệ và chức năng bên dưới được đối chiếu từ source code hoặc tài liệu nghiên cứu tương ứng.</p></div></div>
       </section>
 
+      <section className="game-section section-shell" id="gunroll">
+        <div className="game-card">
+          <div><p className="section-label">Mobile game / iOS</p><h2>Gunroll</h2></div>
+          <div>
+            <p>Game bắn zombie tự động bối cảnh Việt Nam, làm bằng Unity và C#, do tôi tự phát triển và phát hành trên App Store.</p>
+            <p className="muted" lang="en">An auto-shooter survivor game with Vietnamese zombies, developed and published by Nguyễn Tuấn Dũng.</p>
+            <div className="game-links">
+              <a href="https://apps.apple.com/app/id6830141517" target="_blank" rel="noreferrer">App Store <ArrowIcon /></a>
+              <a href="https://dungng2808.github.io/gunroll-site/">Hỗ trợ / Support</a>
+              <a href="https://dungng2808.github.io/gunroll-site/privacy.html">Quyền riêng tư / Privacy</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="projects-section section-shell" id="projects">
         <div className="section-heading"><div><p className="section-label">02 / selected work</p><h2>Project<br /><span>nổi bật.</span></h2></div><p className="section-note">05 sản phẩm chọn lọc<br />Kì 4 - Kì 9</p></div>
         <div className="filter-row" role="tablist" aria-label="Lọc dự án">{filters.map((filter) => <button key={filter} role="tab" aria-selected={activeFilter === filter} type="button" className={activeFilter === filter ? "active" : ""} onClick={() => setActiveFilter(filter)}>{filter}</button>)}</div>
